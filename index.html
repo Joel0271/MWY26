@@ -230,6 +230,119 @@ body {
   width: 72%;
   height: 13%;
   min-height: 70px;
+
+  z-index: 3;
+}
+
+#md3-player {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 10px 18px;
+
+  background: #ffffff;
+
+  border: 1.5px solid #000000;
+  border-radius: 22px;
+}
+
+#md3-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+
+  font-size: 12px;
+  line-height: 1;
+
+  margin-bottom: 5px;
+}
+
+#md3-progress {
+  width: 100%;
+  height: 6px;
+
+  margin: 0;
+
+  cursor: pointer;
+
+  accent-color: #000000;
+}
+
+#md3-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  margin-top: 8px;
+}
+
+#md3-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid #000000;
+  background: #ffffff;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+
+
+#md3-controls button:hover {
+  background: #f2f2f2;
+}
+
+
+#md3-controls button:active {
+  transform: scale(0.92);
+}
+
+
+/* Rewind / forward */
+
+#md3-rewind,
+#md3-forward {
+  width: 42px;
+  height: 32px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+}
+
+
+/* Play / pause */
+
+#md3-play-pause {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  font-size: 18px;
+}
+
+
+/* ============================================================
+   HIDE NATIVE AUDIO CONTROLS
+   ============================================================ */
+
+#music-player {
+  display: none;
 }
 
 #md3 {
@@ -355,7 +468,61 @@ body {
        ELEMENT 5 — MD3
        ======================================================== -->
   <section id="md3-container">
-    <button id="md3" type="button">MD3</button>
+    <div id="md3-player">
+
+    <!-- Time display -->
+    <div id="md3-time">
+      <span id="md3-current-time">0:00</span>
+      <span id="md3-duration">0:00</span>
+    </div>
+
+    <!-- Seek/progress line -->
+    <input
+      id="md3-progress"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+      step="0.1"
+      aria-label="Music progress"
+    >
+
+    <!-- Playback controls -->
+    <div id="md3-controls">
+
+      <button
+        id="md3-rewind"
+        type="button"
+        aria-label="Rewind 9 seconds"
+      >
+        −9
+      </button>
+
+      <button
+        id="md3-play-pause"
+        type="button"
+        aria-label="Play or pause"
+      >
+        ▶
+      </button>
+
+      <button
+        id="md3-forward"
+        type="button"
+        aria-label="Skip forward 9 seconds"
+      >
+        +9
+      </button>
+
+    </div>
+
+    <!-- Audio -->
+    <audio id="music-player">
+      <source src="初音未来 _ 烧烤年糕 - 彩虹游乐园_H.ogg" type="audio/ogg">
+    </audio>
+
+  </div>
+
   </section>
 
 </main>
@@ -590,33 +757,233 @@ tg1.addEventListener("click", (event) => {
    ELEMENT 4 — MD1 JS
    ============================================================ */
 
-function md1JS() {
-  // Put MD1 behavior here.
+const md1 = document.getElementById("md1");
 
-  console.log("MD1 clicked");
+
+/* ============================================================
+   MD1 IMAGE
+   ============================================================ */
+
+function setMD1Image(imagePath) {
+  md1.src = imagePath;
 }
+
+
+/* ============================================================
+   OPTIONAL — MD1 CLICK
+   ============================================================ */
+
+md1.addEventListener("click", () => {
+  console.log("MD1 clicked");
+});
 
 
 /* ============================================================
    ELEMENT 5 — MD3 JS
    ============================================================ */
 
-function md3JS() {
-  // Put MD3 behavior here.
+const musicPlayer =
+  document.getElementById("music-player");
 
-  console.log("MD3 clicked");
+const md3PlayPause =
+  document.getElementById("md3-play-pause");
+
+const md3Progress =
+  document.getElementById("md3-progress");
+
+const md3CurrentTime =
+  document.getElementById("md3-current-time");
+
+const md3Duration =
+  document.getElementById("md3-duration");
+
+const md3Rewind =
+  document.getElementById("md3-rewind");
+
+const md3Forward =
+  document.getElementById("md3-forward");
+
+
+/* ============================================================
+   TIME FORMATTER
+   ============================================================ */
+
+function formatTime(seconds) {
+
+  if (!Number.isFinite(seconds)) {
+    return "0:00";
+  }
+
+  const minutes =
+    Math.floor(seconds / 60);
+
+  const remainingSeconds =
+    Math.floor(seconds % 60);
+
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
 }
+
+
+/* ============================================================
+   PLAY / PAUSE
+   ============================================================ */
+
+md3PlayPause.addEventListener("click", async () => {
+
+  if (musicPlayer.paused) {
+
+    try {
+      await musicPlayer.play();
+
+      md3PlayPause.textContent = "❚❚";
+
+    } catch (error) {
+
+      console.error(
+        "Unable to play MWY26:",
+        error
+      );
+
+    }
+
+  } else {
+
+    musicPlayer.pause();
+
+    md3PlayPause.textContent = "▶";
+  }
+});
+
+
+/* ============================================================
+   UPDATE PLAYBACK TIME
+   ============================================================ */
+
+musicPlayer.addEventListener("timeupdate", () => {
+
+  if (!musicPlayer.duration) {
+    return;
+  }
+
+  const percentage =
+    (musicPlayer.currentTime /
+      musicPlayer.duration) * 100;
+
+  md3Progress.value = percentage;
+
+  md3CurrentTime.textContent =
+    formatTime(musicPlayer.currentTime);
+});
+
+
+/* ============================================================
+   LOAD SONG DURATION
+   ============================================================ */
+
+musicPlayer.addEventListener("loadedmetadata", () => {
+
+  md3Duration.textContent =
+    formatTime(musicPlayer.duration);
+
+  md3CurrentTime.textContent =
+    "0:00";
+});
+
+
+/* ============================================================
+   DRAG / SEEK PROGRESS BAR
+   ============================================================ */
+
+md3Progress.addEventListener("input", () => {
+
+  if (!musicPlayer.duration) {
+    return;
+  }
+
+  const percentage =
+    Number(md3Progress.value);
+
+  musicPlayer.currentTime =
+    (percentage / 100) *
+    musicPlayer.duration;
+
+  md3CurrentTime.textContent =
+    formatTime(musicPlayer.currentTime);
+});
+
+
+/* ============================================================
+   REWIND 9 SECONDS
+   ============================================================ */
+
+md3Rewind.addEventListener("click", () => {
+
+  musicPlayer.currentTime =
+    Math.max(
+      0,
+      musicPlayer.currentTime - 9
+    );
+});
+
+
+/* ============================================================
+   SKIP FORWARD 9 SECONDS
+   ============================================================ */
+
+md3Forward.addEventListener("click", () => {
+
+  musicPlayer.currentTime =
+    Math.min(
+      musicPlayer.duration || 0,
+      musicPlayer.currentTime + 9
+    );
+});
+
+
+/* ============================================================
+   AUTOMATIC LOOP
+   ============================================================ */
+
+/*
+   The HTML <audio> element has:
+
+       loop
+
+   so the browser automatically restarts the song when
+   it reaches the end.
+*/
+
+
+/* ============================================================
+   KEEP BUTTON STATE IN SYNC
+   ============================================================ */
+
+musicPlayer.addEventListener("play", () => {
+  md3PlayPause.textContent = "❚❚";
+});
+
+
+musicPlayer.addEventListener("pause", () => {
+  md3PlayPause.textContent = "▶";
+});
+
+
+musicPlayer.addEventListener("ended", () => {
+
+  /*
+    This normally won't fire visibly because loop=true,
+    but keeping the state here makes the component robust.
+  */
+
+  md3PlayPause.textContent = "▶";
+});
 
 
 /* ============================================================
    EVENT CONNECTIONS
    ============================================================ */
 
-document.getElementById("top-bar").addEventListener("click", topBarJS);
 document.getElementById("md2").addEventListener("click", md2JS);
-document.getElementById("tg1").addEventListener("click", tg1JS);
-document.getElementById("md1").addEventListener("click", md1JS);
-document.getElementById("md3").addEventListener("click", md3JS);
 
 
 /* ============================================================
