@@ -349,24 +349,24 @@ body {
 
 #md3-rewind,
 #md3-forward {
-  width: 42px;
-  height: 32px;
+  width: 39px;
+  height: 39px;
 
-  border-radius: 12px;
+  border-radius: 13%;
 
-  font-size: 14px;
+  font-size: 13px;
 }
 
 
 /* Play / pause */
 
 #md3-play-pause {
-  width: 42px;
-  height: 42px;
+  width: 39px;
+  height: 39px;
 
-  border-radius: 50%;
+  border-radius: 13%;
 
-  font-size: 18px;
+  font-size: 13px;
 }
 
 
@@ -531,12 +531,12 @@ body {
         <img src="UIUX_rewind.png" alt="9">
       </button>
 
-      <button
-        id="md3-play-pause"
-        type="button"
-        aria-label="Play or pause"
-      >
-        <img src="UIUX_play.png" alt="▶">
+      <button id="md3-play-pause">
+        <img
+          id="md3-play-icon"
+          src="UIUX_play.png"
+          alt="▶"
+        >
       </button>
 
       <button
@@ -856,9 +856,8 @@ md3PlayPause.addEventListener("click", async () => {
   if (musicPlayer.paused) {
 
     try {
-      await musicPlayer.play();
 
-      md3PlayIcon.src = "MWY_pause.png";
+      await musicPlayer.play();
 
     } catch (error) {
 
@@ -873,14 +872,26 @@ md3PlayPause.addEventListener("click", async () => {
 
     musicPlayer.pause();
 
-    md3PlayPause.src = "MWY_play.png";
   }
+
 });
 
 
 /* ============================================================
    UPDATE PLAYBACK TIME
    ============================================================ */
+
+musicPlayer.addEventListener("play", () => {
+
+  md3PlayIcon.src = "UIUX_pause.png";
+
+});
+
+musicPlayer.addEventListener("pause", () => {
+
+  md3PlayIcon.src = "UIUX_play.png";
+
+});
 
 musicPlayer.addEventListener("timeupdate", () => {
 
@@ -993,12 +1004,12 @@ md3Forward.addEventListener("click", () => {
    ============================================================ */
 
 musicPlayer.addEventListener("play", () => {
-  md3PlayPause.src = "MWY_play.png";
+  md3PlayIcon.src = "UIUX_play.png";
 });
 
 
 musicPlayer.addEventListener("pause", () => {
-  md3PlayPause.textContent = "MWY_pause.png";
+  md3PlayIcon.src = "UIUX_pause.png";
 });
 
 
@@ -1009,7 +1020,7 @@ musicPlayer.addEventListener("ended", () => {
     but keeping the state here makes the component robust.
   */
 
-  md3PlayPause.textContent = "▶";
+  md3PlayIcon.src = "UIUX_play.png";
 });
 
 
