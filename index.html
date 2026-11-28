@@ -108,10 +108,14 @@ body {
   right: 3.5%;
   top: 21%;
 
-  width: 19%;
-  height: 11%;
-  min-width: 70px;
-  min-height: 55px;
+  width: 13%;
+  height: 13%;
+  min-width: 60px;
+  min-height: 60px;
+
+  touch-action: none;
+
+  z-index: 39;
 }
 
 #tg1 {
@@ -123,20 +127,31 @@ body {
   justify-content: center;
 
   background: #ffffff;
-  border: 1.5px solid #000000;
+  border: none;
   border-radius: 20px;
 
   font-size: clamp(24px, 5vw, 36px);
   font-weight: 400;
 
-  cursor: pointer;
+  cursor: grab;
   user-select: none;
 
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease,
+    left 0.25s ease,
+    top 0.25s ease;
+
+  touch-action: none;
 }
 
 #tg1:hover {
   background: #f4f4f4;
+}
+
+#tg1:dragging {
+   cursor: grabbing;
+   transition: none;
 }
 
 #tg1:active {
@@ -297,7 +312,7 @@ body {
   <section id="md2-container">
     <img
       id="md2"
-      src="MWY26banner.jpg"
+      src="MWY26banner.png"
       alt="MD2"
     >
   </section>
@@ -374,11 +389,184 @@ function md2JS() {
    ELEMENT 3 — TG1 JS
    ============================================================ */
 
+const tg1Container = document.getElementById("tg1-container");
+const tg1 = document.getElementById("tg1");
+
+let tg1Dragging = false;
+let tg1Moved = false;
+
+let tg1OffsetX = 0;
+let tg1OffsetY = 0;
+
 function tg1JS() {
   // Put TG1 behavior here.
 
   console.log("TG1 clicked");
 }
+
+/* ------------------------------------------------------------
+   START DRAG
+   ------------------------------------------------------------ */
+
+tg1.addEventListener("pointerdown", (event) => {
+
+  event.preventDefault();
+
+  tg1Dragging = true;
+  tg1Moved = false;
+
+  tg1.setPointerCapture(event.pointerId);
+  tg1.classList.add("dragging");
+
+  const rect = tg1Container.getBoundingClientRect();
+
+  tg1OffsetX = event.clientX - rect.left;
+  tg1OffsetY = event.clientY - rect.top;
+});
+
+
+/* ------------------------------------------------------------
+   DRAG
+   ------------------------------------------------------------ */
+
+tg1.addEventListener("pointermove", (event) => {
+
+  if (!tg1Dragging) return;
+
+  event.preventDefault();
+
+  tg1Moved = true;
+
+  const appRect = document
+    .getElementById("app")
+    .getBoundingClientRect();
+
+  const buttonRect = tg1Container.getBoundingClientRect();
+
+  let newLeft =
+    event.clientX -
+    appRect.left -
+    tg1OffsetX;
+
+  let newTop =
+    event.clientY -
+    appRect.top -
+    tg1OffsetY;
+
+
+  /* Keep TG1 inside the phone */
+
+  const maxLeft =
+    appRect.width - buttonRect.width;
+
+  const maxTop =
+    appRect.height - buttonRect.height;
+
+
+  newLeft = Math.max(
+    0,
+    Math.min(newLeft, maxLeft)
+  );
+
+  newTop = Math.max(
+    0,
+    Math.min(newTop, maxTop)
+  );
+
+
+  /* Switch from right/top positioning to left/top */
+
+  tg1Container.style.left = `${newLeft}px`;
+  tg1Container.style.top = `${newTop}px`;
+
+  tg1Container.style.right = "auto";
+});
+
+
+/* ------------------------------------------------------------
+   RELEASE
+   ------------------------------------------------------------ */
+
+tg1.addEventListener("pointerup", (event) => {
+
+  if (!tg1Dragging) return;
+
+  tg1Dragging = false;
+
+  tg1.releasePointerCapture(event.pointerId);
+  tg1.classList.remove("dragging");
+
+
+  /* ----------------------------------------------------------
+     Snap to nearest LEFT or RIGHT side
+     ---------------------------------------------------------- */
+
+  const app = document.getElementById("app");
+
+  const appRect = app.getBoundingClientRect();
+  const buttonRect = tg1Container.getBoundingClientRect();
+
+  const currentLeft =
+    buttonRect.left - appRect.left;
+
+  const distanceToLeft =
+    currentLeft;
+
+  const distanceToRight =
+    appRect.width -
+    (currentLeft + buttonRect.width);
+
+
+  if (distanceToLeft < distanceToRight) {
+
+    /* Snap LEFT */
+
+    tg1Container.style.left = "0px";
+    tg1Container.style.right = "auto";
+
+  } else {
+
+    /* Snap RIGHT */
+
+    tg1Container.style.left = "auto";
+    tg1Container.style.right = "0px";
+  }
+});
+
+
+/* ------------------------------------------------------------
+   CANCEL DRAG
+   ------------------------------------------------------------ */
+
+tg1.addEventListener("pointercancel", () => {
+
+  tg1Dragging = false;
+
+  tg1.classList.remove("dragging");
+});
+
+
+/* ------------------------------------------------------------
+   CLICK DETECTION
+   ------------------------------------------------------------ */
+
+/*
+   A normal click should trigger tg1JS().
+
+   If the user actually dragged TG1, don't treat the release
+   as a click.
+*/
+
+tg1.addEventListener("click", (event) => {
+
+  if (tg1Moved) {
+    event.preventDefault();
+    tg1Moved = false;
+    return;
+  }
+
+  tg1JS();
+});
 
 
 /* ============================================================
