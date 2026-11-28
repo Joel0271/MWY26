@@ -9,13 +9,13 @@
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "MWYPWA-192.png",
+      "src": "./MWYPWA-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "MWYPWA.png",
+      "src": "./MWYPWA.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
