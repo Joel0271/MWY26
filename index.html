@@ -116,6 +116,12 @@ body {
   touch-action: none;
 
   z-index: 39;
+
+  /* Smooth snap animation */
+  transition:
+    left 0.3s ease,
+    right 0.3s ease,
+    top 0.3s ease;
 }
 
 #tg1 {
@@ -130,7 +136,7 @@ body {
   border: none;
   border-radius: 20px;
 
-  font-size: clamp(24px, 5vw, 36px);
+  font-size: clamp(12px, 3vw, 24px);
   font-weight: 400;
 
   cursor: grab;
@@ -139,8 +145,6 @@ body {
   transition:
     background 0.15s ease,
     transform 0.15s ease,
-    left 0.25s ease,
-    top 0.25s ease;
 
   touch-action: none;
 }
@@ -541,17 +545,6 @@ body {
   You can put the actual behavior for each control inside its
   corresponding function without affecting the other controls.
 */
-
-
-/* ============================================================
-   ELEMENT 1 — TOP BAR JS
-   ============================================================ */
-
-function topBarJS() {
-  // Put TOP BAR behavior here.
-
-  console.log("Top bar clicked");
-}
 
 
 /* ============================================================
