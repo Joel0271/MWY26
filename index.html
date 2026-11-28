@@ -631,10 +631,6 @@ tg1.addEventListener("pointermove", (event) => {
   const maxLeft =
     appRect.width - buttonRect.width;
 
-  const maxTop =
-    appRect.height - buttonRect.height;
-
-
   newLeft = Math.max(
     0,
     Math.min(newLeft, maxLeft)
@@ -698,15 +694,17 @@ tg1.addEventListener("pointerup", (event) => {
     /* Snap LEFT */
 
     tg1Container.style.left = "0px";
-    tg1Container.style.right = "auto";
 
   } else {
 
     /* Snap RIGHT */
 
-    tg1Container.style.left = "auto";
-    tg1Container.style.right = "0px";
+    const rightPos = appRect.width - buttonRect.width;
+
+    tg1Container.style.left = `${rightPos}px`;
   }
+
+  tg1Container.style.right = "auto";
 });
 
 
