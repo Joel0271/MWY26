@@ -870,13 +870,25 @@ musicPlayer.addEventListener("timeupdate", () => {
    LOAD SONG DURATION
    ============================================================ */
 
-musicPlayer.addEventListener("loadedmetadata", () => {
+function updateSongDuration() {
+   const duration = musicPlayer.duration;
 
-  md3Duration.textContent =
-    formatTime(musicPlayer.duration);
+   if (
+      Number.isFinite(duration) && duration > 0
+      ) {
+        md3Duration.textContent =
+          formatTime(duration);
 
-  md3CurrentTime.textContent =
-    "0:00";
+          md3Progress.max = 100;
+         }
+      }
+
+musicPlayer.addEventListener("loadedmetadata",updateSongDuration);
+
+musicPlayer.addEventListener("durationchange",updateSongDuration);
+
+musicPlayer.addEventListener("loadedmetadata",() => {
+   md3CurrentTime.textContent = "0.00";
 });
 
 
