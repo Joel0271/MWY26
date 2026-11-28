@@ -228,8 +228,9 @@ body {
 
 #md3-container {
   position: absolute;
-  left: 9%;
+  left: 50%;
   top: 69%;
+  transform: translate(-50%, -50%);
 
   width: 72%;
   height: 13%;
@@ -246,25 +247,43 @@ body {
   flex-direction: column;
   justify-content: center;
 
-  padding: 10px 18px;
+  padding: 10px 18px 3px 18px;
 
-  background: #ffffff;
+  background: linear-gradient(
+    90deg,
+    rgba(90, 192, 255, 0.39),
+    rgba(254, 192, 255, 0.39)
+  );
 
-  border: 1.5px solid #000000;
+  /* Glass effect */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+  /* Subtle glass border */
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
   border-radius: 22px;
+
+  /* Soft glass highlights and depth */
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.15),
+    0 4px 18px rgba(0, 0, 0, 0.08);
 }
 
 #md3-time {
   display: flex;
-  justify-content: space-between;
+  gap: 9px;
   align-items: center;
 
   width: 100%;
 
   font-size: 12px;
   line-height: 1;
+  color: #ffffff;
 
   margin-bottom: 5px;
+  outline: none;
+  border: none;
 }
 
 #md3-progress {
@@ -276,6 +295,19 @@ body {
   cursor: pointer;
 
   accent-color: #000000;
+
+  outline: none;
+  border: none;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    #ffffff var(--progress, 0%),
+    rgba(255, 255, 255, 0.39) var(--progress, 0%),
+    rgba(255, 255, 255, 0.39) 100%
+  );
+
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 #md3-controls {
@@ -285,7 +317,40 @@ body {
 
   gap: 18px;
 
-  margin-top: 8px;
+  margin-top: 3px;
+}
+
+/* Progress bar track */
+#md3-progress::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+}
+
+/* Progress bar thumb */
+#md3-progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 0;
+  height: 0;
+  border: none;
+  background: transparent;
+}
+
+/* Firefox */
+#md3-progress::-moz-range-track {
+  height: 6px;
+  background: #ffffff;
+  border: none;
+  border-radius: 10px;
+}
+
+#md3-progress::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  border: none;
+  background: transparent;
 }
 
 #md3-controls button {
@@ -293,16 +358,16 @@ body {
   align-items: center;
   justify-content: center;
 
-  border: 1.5px solid #000000;
-  background: #ffffff;
+  background: rgba(39, 39, 39, 0);
+  border: none;
 
   cursor: pointer;
 
   user-select: none;
 
   transition:
-    background 0.15s ease,
-    transform 0.1s ease;
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
 /* CUSTOM BUTTON IMAGES */
@@ -334,12 +399,6 @@ body {
   object-fit: contain;
 }
 
-
-#md3-controls button:hover {
-  background: #f2f2f2;
-}
-
-
 #md3-controls button:active {
   transform: scale(0.92);
 }
@@ -349,24 +408,18 @@ body {
 
 #md3-rewind,
 #md3-forward {
-  width: 39px;
-  height: 39px;
-
+  width: 46px;
+  height: 46px;
   border-radius: 13%;
-
-  font-size: 13px;
 }
 
 
 /* Play / pause */
 
 #md3-play-pause {
-  width: 39px;
-  height: 39px;
-
+  width: 46px;
+  height: 46px;
   border-radius: 13%;
-
-  font-size: 13px;
 }
 
 
@@ -503,22 +556,22 @@ body {
   <section id="md3-container">
     <div id="md3-player">
 
-    <!-- Time display -->
+    <!-- Time display + Seek/progress line -->
     <div id="md3-time">
       <span id="md3-current-time">0:00</span>
+
+      <input
+        id="md3-progress"
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+        step="0.1"
+        aria-label="Music progress"
+      >
+
       <span id="md3-duration">0:00</span>
     </div>
-
-    <!-- Seek/progress line -->
-    <input
-      id="md3-progress"
-      type="range"
-      min="0"
-      max="100"
-      value="0"
-      step="0.1"
-      aria-label="Music progress"
-    >
 
     <!-- Playback controls -->
     <div id="md3-controls">
@@ -905,6 +958,9 @@ musicPlayer.addEventListener("timeupdate", () => {
 
   md3Progress.value = percentage;
 
+  document.querySelector("#md3-progress")
+  .style.setProperty("--progress", `${percentage}%`);
+
   md3CurrentTime.textContent =
     formatTime(musicPlayer.currentTime);
 });
@@ -1004,12 +1060,12 @@ md3Forward.addEventListener("click", () => {
    ============================================================ */
 
 musicPlayer.addEventListener("play", () => {
-  md3PlayIcon.src = "UIUX_play.png";
+  md3PlayIcon.src = "UIUX_pause.png";
 });
 
 
 musicPlayer.addEventListener("pause", () => {
-  md3PlayIcon.src = "UIUX_pause.png";
+  md3PlayIcon.src = "UIUX_play.png";
 });
 
 
