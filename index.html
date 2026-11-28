@@ -515,8 +515,31 @@ body {
 
 #mwylogo {
   display: flex;
+  position: absolute;
   background: transparent;
   width: 93%;
+  height: 48.6%;
+  bottom: 0;
+  left: 3.5%;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@mwylogo .mwylogo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#mwylogo .mwy26logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
 }
       
 /* ============================================================
@@ -669,10 +692,6 @@ body {
 
     </div>
 
-    <div class="mwylogo">
-          <img src="mwylogo.png" alt="MWY26logo" class="mwy26logo">
-    </div>
-
     <!-- Audio -->
     <audio id="music-player" loop>
       <source src="初音未来 _ 烧烤年糕 - 彩虹游乐园_H.ogg" type="audio/ogg">
@@ -680,6 +699,12 @@ body {
 
   </div>
 
+  </section>
+
+  <section id="mwylogo">
+    <div class="mwylogo">
+          <img src="MWY26logo.png" alt="MWY26logo" class="mwy26logo">
+    </div>
   </section>
 
 </main>
