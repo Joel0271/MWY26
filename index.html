@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="MikuWithYou2026PlayThemeMusic">
+<title>MikuWithYou2026PlayThemeMusic</title>
+
+<style>
+/* ============================================================
+   GLOBAL / APP
+   ============================================================ */
+
+:root {
+  --app-width: 390px;
+  --app-height: 900px;
+  --app-background: #ffffff;
+  --app-border: #111111;
+  --app-border-width: 1.5px;
+  --app-radius: 70px;
+
+  --font-family: Arial, Helvetica, sans-serif;
+  --text-color: #000000;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #eeeeee;
+  font-family: var(--font-family);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Main application/device container */
+#app {
+  position: relative;
+  width: min(var(--app-width), 100%);
+  height: min(var(--app-height), calc(100vh - 40px));
+  min-height: 620px;
+
+  background: var(--app-background);
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius);
+
+  overflow: hidden;
+  color: var(--text-color);
+}
+
+
+
+
+/* ============================================================
+   ELEMENT 2 — MD2
+   Edit this section independently.
+   ============================================================ */
+
+#md2-container {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 55%;
+  height: 9%;
+  min-height: 39px;
+}
+
+#md2 {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  /* Image fills the container */
+  object-fit: cover;
+  object-position: center;
+
+  /* Keep the existing rounded-pill shape */
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+  user-select: none;
+
+  /* Keep existing hover/click behaviour */
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+#md2:hover {
+  background: #f4f4f4;
+}
+
+#md2:active {
+  transform: scale(0.93);
+}
+
+
+/* ============================================================
+   ELEMENT 3 — TG1
+   Edit this section independently.
+   ============================================================ */
+
+#tg1-container {
+  position: absolute;
+  right: 3.5%;
+  top: 21%;
+
+  width: 19%;
+  height: 11%;
+  min-width: 70px;
+  min-height: 55px;
+}
+
+#tg1 {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 20px;
+
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 400;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+#tg1:hover {
+  background: #f4f4f4;
+}
+
+#tg1:active {
+  transform: scale(0.96);
+}
+
+
+/* ============================================================
+   ELEMENT 4 — MD1
+   Edit this section independently.
+   ============================================================ */
+
+#md1-container {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 72%;
+  aspect-ratio: 1 / 1;
+
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+#md1 {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+   /* Image fills the circle while cropping excess */
+  object-fit: cover;
+  object-position: center;
+
+  /* Constant clockwise passive rotation */
+  animation: md1PassiveSpin 8s linear infinite;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Passive clockwise rotation */
+@keyframes md1PassiveSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================================
+   ELEMENT 5 — MD3
+   Edit this section independently.
+   ============================================================ */
+
+#md3-container {
+  position: absolute;
+  left: 9%;
+  top: 69%;
+
+  width: 72%;
+  height: 13%;
+  min-height: 70px;
+}
+
+#md3 {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 22px;
+
+  font-size: clamp(40px, 9vw, 66px);
+  font-weight: 400;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+#md3:hover {
+  background: #f4f4f4;
+}
+
+#md3:active {
+  transform: scale(0.98);
+}
+
+
+/* ============================================================
+   OPTIONAL — INSTALL BUTTON
+   ============================================================ */
+
+#install-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+
+  display: none;
+
+  padding: 10px 16px;
+  border: 1px solid #000000;
+  border-radius: 999px;
+
+  background: #000000;
+  color: #ffffff;
+
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   SMALL-SCREEN ADJUSTMENTS
+   ============================================================ */
+
+@media (max-width: 500px) {
+  body {
+    padding: 10px;
+    background: #ffffff;
+  }
+
+  #app {
+    width: 100%;
+    height: calc(100vh - 20px);
+    min-height: 560px;
+    border-radius: 48px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================================
+     APP / OUTER CONTAINER
+     ========================================================== -->
+
+<main id="app">
+
+
+  <!-- ========================================================
+       ELEMENT 2 — MD2
+       ======================================================== -->
+  <section id="md2-container">
+    <img
+      id="md2"
+      src="MWY26banner.jpg"
+      alt="MD2"
+    >
+  </section>
+
+
+  <!-- ========================================================
+       ELEMENT 3 — TG1
+       ======================================================== -->
+  <section id="tg1-container">
+    <button id="tg1" type="button">TG1</button>
+  </section>
+
+
+  <!-- ========================================================
+       ELEMENT 4 — MD1
+       ======================================================== -->
+  <section id="md1-container">
+    <img
+      id="md1"
+      src="MWY26hero.jpg"
+      alt="MD1"
+    >
+  </section>
+
+
+  <!-- ========================================================
+       ELEMENT 5 — MD3
+       ======================================================== -->
+  <section id="md3-container">
+    <button id="md3" type="button">MD3</button>
+  </section>
+
+</main>
+
+<button id="install-button" type="button">Install App</button>
+
+
+<script>
+/* ============================================================
+   PWA / APP JAVASCRIPT
+   ============================================================ */
+
+/*
+  Each UI element has its own function.
+
+  You can put the actual behavior for each control inside its
+  corresponding function without affecting the other controls.
+*/
+
+
+/* ============================================================
+   ELEMENT 1 — TOP BAR JS
+   ============================================================ */
+
+function topBarJS() {
+  // Put TOP BAR behavior here.
+
+  console.log("Top bar clicked");
+}
+
+
+/* ============================================================
+   ELEMENT 2 — MD2 JS
+   ============================================================ */
+
+function md2JS() {
+  // Put MD2 behavior here.
+
+  console.log("MD2 clicked");
+}
+
+
+/* ============================================================
+   ELEMENT 3 — TG1 JS
+   ============================================================ */
+
+function tg1JS() {
+  // Put TG1 behavior here.
+
+  console.log("TG1 clicked");
+}
+
+
+/* ============================================================
+   ELEMENT 4 — MD1 JS
+   ============================================================ */
+
+function md1JS() {
+  // Put MD1 behavior here.
+
+  console.log("MD1 clicked");
+}
+
+
+/* ============================================================
+   ELEMENT 5 — MD3 JS
+   ============================================================ */
+
+function md3JS() {
+  // Put MD3 behavior here.
+
+  console.log("MD3 clicked");
+}
+
+
+/* ============================================================
+   EVENT CONNECTIONS
+   ============================================================ */
+
+document.getElementById("top-bar").addEventListener("click", topBarJS);
+document.getElementById("md2").addEventListener("click", md2JS);
+document.getElementById("tg1").addEventListener("click", tg1JS);
+document.getElementById("md1").addEventListener("click", md1JS);
+document.getElementById("md3").addEventListener("click", md3JS);
+
+
+/* ============================================================
+   SIMPLE PWA MANIFEST
+   ============================================================ */
+
+/*
+  The manifest is generated in JavaScript so that the entire
+  project can remain inside this one HTML file.
+*/
+
+const manifest = {
+  name: "MD Control Panel",
+  short_name: "MD Panel",
+  description: "MD control panel",
+  start_url: window.location.href,
+  display: "standalone",
+  background_color: "#ffffff",
+  theme_color: "#ffffff",
+  orientation: "portrait",
+  icons: []
+};
+
+const manifestBlob = new Blob(
+  [JSON.stringify(manifest)],
+  { type: "application/manifest+json" }
+);
+
+const manifestURL = URL.createObjectURL(manifestBlob);
+
+const manifestLink = document.createElement("link");
+manifestLink.rel = "manifest";
+manifestLink.href = manifestURL;
+document.head.appendChild(manifestLink);
+
+
+/* ============================================================
+   OPTIONAL INSTALL PROMPT
+   ============================================================ */
+
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+
+  deferredInstallPrompt = event;
+
+  const installButton = document.getElementById("install-button");
+  installButton.style.display = "block";
+});
+
+document.getElementById("install-button").addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+
+  deferredInstallPrompt.prompt();
+
+  await deferredInstallPrompt.userChoice;
+
+  deferredInstallPrompt = null;
+  document.getElementById("install-button").style.display = "none";
+});
+
+
+/* ============================================================
+   HELPER FUNCTIONS
+   ============================================================ */
+
+/*
+  These are useful if you later want the buttons to communicate
+  with other JavaScript code.
+
+  Example:
+      setElementText("md1", "123");
+
+  Or:
+      setElementEnabled("md2", false);
+*/
+
+function setElementText(id, text) {
+  const element = document.getElementById(id);
+
+  if (element) {
+    element.textContent = text;
+  }
+}
+
+function setElementEnabled(id, enabled) {
+  const element = document.getElementById(id);
+
+  if (element) {
+    element.disabled = !enabled;
+    element.style.opacity = enabled ? "1" : "0.4";
+  }
+}
+
+
+/* ============================================================
+   STARTUP
+   ============================================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("MD Control Panel loaded");
+});
+</script>
+
+</body>
+</html>
