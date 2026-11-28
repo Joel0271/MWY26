@@ -305,6 +305,35 @@ body {
     transform 0.1s ease;
 }
 
+/* CUSTOM BUTTON IMAGES */
+
+#md3-controls button img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+  pointer-events: none;
+}
+
+/* PLAY / PAUSE IMAGE */
+
+#md3-play-pause img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* REWIND / FORWARD IMAGES */
+
+#md3-rewind img,
+#md3-forward img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 
 #md3-controls button:hover {
   background: #f2f2f2;
@@ -499,7 +528,7 @@ body {
         type="button"
         aria-label="Rewind 9 seconds"
       >
-        −9
+        <img src="UIUX_rewind.png" alt="9">
       </button>
 
       <button
@@ -507,7 +536,7 @@ body {
         type="button"
         aria-label="Play or pause"
       >
-        ▶
+        <img src="UIUX_play.png" alt="▶">
       </button>
 
       <button
@@ -515,7 +544,7 @@ body {
         type="button"
         aria-label="Skip forward 9 seconds"
       >
-        +9
+        <img src="UIUX_sforward.png" alt="9">
       </button>
 
     </div>
@@ -773,6 +802,9 @@ md1.addEventListener("click", () => {
    ELEMENT 5 — MD3 JS
    ============================================================ */
 
+const md3PlayIcon =
+  document.getElementById("md3-play-icon");
+
 const musicPlayer =
   document.getElementById("music-player");
 
@@ -826,7 +858,7 @@ md3PlayPause.addEventListener("click", async () => {
     try {
       await musicPlayer.play();
 
-      md3PlayPause.textContent = "❚❚";
+      md3PlayIcon.src = "MWY_pause.png";
 
     } catch (error) {
 
@@ -841,7 +873,7 @@ md3PlayPause.addEventListener("click", async () => {
 
     musicPlayer.pause();
 
-    md3PlayPause.textContent = "▶";
+    md3PlayPause.src = "MWY_play.png";
   }
 });
 
@@ -961,12 +993,12 @@ md3Forward.addEventListener("click", () => {
    ============================================================ */
 
 musicPlayer.addEventListener("play", () => {
-  md3PlayPause.textContent = "❚❚";
+  md3PlayPause.src = "MWY_play.png";
 });
 
 
 musicPlayer.addEventListener("pause", () => {
-  md3PlayPause.textContent = "▶";
+  md3PlayPause.textContent = "MWY_pause.png";
 });
 
 
