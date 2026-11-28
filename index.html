@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="MikuWithYou2026PlayThemeMusic">
+<meta name=apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent">
 <title>MikuWithYou2026PlayThemeMusic</title>
 
 <style>
@@ -16,29 +19,32 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html,
-body {
-  margin: 0;
+html {
   min-height: 100%;
   background: #eeeeee;
-  font-family: var(--font-family);
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
 
+  font-family: var(--font-family);
+
   background-image: url("MWY26background.jpg");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+  background-attachment: fixed;
 }
 
 /* Main application/device container */
 #app {
+  background: transparent;
   position: relative;
   width: min(var(--app-width), 100%);
   height: min(var(--app-height), calc(100vh - 39px));
@@ -259,7 +265,7 @@ body {
   top: 69%;
   transform: translate(-50%, -50%);
 
-  width: 72%;
+  width: 83%;
   height: 16%;
   min-height: 70px;
 
@@ -301,7 +307,7 @@ body {
 #md3-title {
   width: 100%;
 
-  font-size: 13px;
+  font-size: 19px;
   font-weight: 600;
   
   color: #ffffff;
@@ -452,8 +458,8 @@ body {
 
 #md3-rewind,
 #md3-forward {
-  width: 46px;
-  height: 46px;
+  width: 33px;
+  height: 33px;
   border-radius: 13%;
 }
 
@@ -461,8 +467,8 @@ body {
 /* Play / pause */
 
 #md3-play-pause {
-  width: 46px;
-  height: 46px;
+  width: 39px;
+  height: 39px;
   border-radius: 13%;
 }
 
