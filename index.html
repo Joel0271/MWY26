@@ -151,7 +151,7 @@ body {
 
 #tg1:dragging {
    cursor: grabbing;
-   transition: none;
+   transition: background 0.15s ease, transform 0.15s ease, left 0.25s ease, top 0.25s ease;
 }
 
 #tg1:active {
@@ -468,11 +468,15 @@ tg1.addEventListener("pointermove", (event) => {
     Math.min(newLeft, maxLeft)
   );
 
+  const minTop = appRect.height * 0.10;
+  const maxAllowedTop = appRect.height * 0.90 - buttonRect.height;
+
   newTop = Math.max(
-    0,
-    Math.min(newTop, maxTop)
+    minTop,
+    Math.min(newTop, maxAllowedTop)
   );
 
+   
 
   /* Switch from right/top positioning to left/top */
 
